@@ -30,6 +30,8 @@ public class Atualizador : Observable
     public Version VersaoAtual { get; } = Normalizar(typeof(Atualizador).Assembly.GetName().Version ?? new Version(0, 0, 0));
     public string VersaoAtualTexto => VersaoAtual.ToString(3);
 
+    // IL3000 avisa que Assembly.Location é vazio em arquivo único. Aqui é intencional: o vazio é o próprio sinal.
+#pragma warning disable IL3000
     /// <summary>
     /// Só faz sentido atualizar o executável publicado (arquivo único). Rodando pelo
     /// dotnet run / Visual Studio a verificação funciona, mas a troca é desativada.
@@ -39,6 +41,7 @@ public class Atualizador : Observable
 
     /// <summary>Autocontido = o próprio runtime do .NET está embutido no exe.</summary>
     public static bool Autocontido => string.IsNullOrEmpty(typeof(object).Assembly.Location);
+#pragma warning restore IL3000
 
     public ReleaseInfo? Disponivel
     {
