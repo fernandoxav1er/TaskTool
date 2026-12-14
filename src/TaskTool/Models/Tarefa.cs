@@ -98,6 +98,12 @@ public class Tarefa : Observable
 
     public bool IsConcluida => Status == StatusTarefa.Concluida;
 
+    /// <summary>Parada esperando algo (bloqueada ou a finalizar): aba "Em espera" do painel.</summary>
+    public bool EmEspera => Status is StatusTarefa.Bloqueado or StatusTarefa.AFinalizar;
+
+    /// <summary>Na aba "Fila" do painel: a fazer ou em andamento, menos a que está em foco. É o número do ícone.</summary>
+    public bool NaFila => !Foco && !EmEspera && !IsConcluida;
+
     public bool Atrasada => Prazo is { } p && p.Date < DateTime.Today && !IsConcluida;
 
     public string StatusTexto => Status switch

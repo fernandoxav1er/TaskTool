@@ -4,7 +4,7 @@ using System.Drawing.Text;
 
 namespace TaskTool.Services;
 
-/// <summary>Desenha o ícone da bandeja: quadrado arredondado azul com a quantidade de tarefas ativas.</summary>
+/// <summary>Desenha o ícone da bandeja: quadrado arredondado azul com a quantidade de tarefas na fila (✓ se vazia).</summary>
 public static class TrayIconRenderer
 {
     private static readonly Color Fundo = Color.FromArgb(0x4C, 0xC2, 0xFF);   // azul de destaque do Windows 11 (tema escuro)

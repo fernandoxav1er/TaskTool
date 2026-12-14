@@ -70,7 +70,7 @@ com o que abriu primeiro.)
 
 Checklist rápido:
 
-- [ ] O ícone aparece na bandeja (talvez na setinha `^`) e o número bate com as tarefas ativas
+- [ ] O ícone aparece na bandeja (talvez na setinha `^`) e o número bate com a aba "Fila" do painel
 - [ ] Clique no ícone abre e fecha o painel; `Ctrl+Alt+T` também
 - [ ] Criar tarefa pelo painel, concluir, mudar status, arrastar para reordenar
 - [ ] Focar uma tarefa: aparece no topo do painel; "tirar foco" volta para a fila

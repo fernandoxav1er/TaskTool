@@ -40,10 +40,7 @@ public partial class FlyoutWindow : Window
         AtualizarResumo();
     }
 
-    /// <summary>Bloqueadas e a finalizar ficam na aba "Em espera"; o resto é a fila de trabalho.</summary>
-    private static bool EmEspera(Tarefa t) => t.Status is StatusTarefa.Bloqueado or StatusTarefa.AFinalizar;
-
-    private bool NaAbaAtual(Tarefa t) => EmEspera(t) == (AbaEspera.IsChecked == true);
+    private bool NaAbaAtual(Tarefa t) => t.EmEspera == (AbaEspera.IsChecked == true);
 
     private void AbaFila_Checked(object sender, RoutedEventArgs e)
     {
@@ -99,12 +96,12 @@ public partial class FlyoutWindow : Window
         if (finalizar > 0) partes.Add($"{finalizar} a finalizar");
         Resumo.Text = string.Join(" · ", partes);
 
-        var naLista = _store.Ativas.Where(t => !t.Foco).ToList();
-        var espera = naLista.Count(EmEspera);
-        AbaFila.Content = $"Fila ({naLista.Count - espera})";
+        var fila = _store.Ativas.Count(t => t.NaFila);
+        var espera = _store.Ativas.Count(t => !t.Foco && t.EmEspera);
+        AbaFila.Content = $"Fila ({fila})";
         AbaEspera.Content = $"Em espera ({espera})";
 
-        var vazia = AbaEspera.IsChecked == true ? espera == 0 : naLista.Count == espera;
+        var vazia = AbaEspera.IsChecked == true ? espera == 0 : fila == 0;
         VazioTexto.Text = AbaEspera.IsChecked == true ? "Nada bloqueado ou a finalizar" : "Nenhuma tarefa na fila";
         Vazio.Visibility = vazia ? Visibility.Visible : Visibility.Collapsed;
     }

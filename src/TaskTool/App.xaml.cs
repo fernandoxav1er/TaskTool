@@ -386,10 +386,12 @@ public partial class App : Application
         }
         _tray.ToolTipText = dica.Length > 120 ? dica[..120] : dica;
 
-        if (n == _ultimaContagem && !forcar) return;
-        _ultimaContagem = n;
+        // O número do ícone é só o da aba "Fila"; as em espera entram apenas na dica.
+        var fila = Store.Ativas.Count(t => t.NaFila);
+        if (fila == _ultimaContagem && !forcar) return;
+        _ultimaContagem = fila;
         var antigo = _iconeAtual;
-        _iconeAtual = TrayIconRenderer.Criar(n);
+        _iconeAtual = TrayIconRenderer.Criar(fila);
         _tray.Icon = _iconeAtual;
         antigo?.Dispose();
     }

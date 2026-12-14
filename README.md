@@ -8,7 +8,7 @@ aplicativo completo abre.
 
 | Onde | O quê |
 |---|---|
-| Ícone na bandeja (clique esquerdo) | Abre/fecha o painel. O número no ícone é a quantidade de tarefas ativas |
+| Ícone na bandeja (clique esquerdo) | Abre/fecha o painel. O número no ícone é o da aba "Fila" (não conta as em espera nem a em foco) |
 | Ícone na bandeja (clique direito) | Abrir painel/app, iniciar com o Windows, pasta dos dados, sair |
 | `Ctrl+Alt+T` | Abre/fecha o painel de qualquer lugar |
 | Painel: caixa do topo + `Enter` | Cadastra uma tarefa no fim da fila |
